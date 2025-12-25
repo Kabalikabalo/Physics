@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Physics Equation Practice</title>
+    
+    <!-- KaTeX CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" crossorigin="anonymous">
+    
+    <!-- KaTeX JS -->
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js" crossorigin="anonymous"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚛️</text></svg>">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <div class="logo">⚛️</div>
+            <h1 class="sidebar-title">Physics Practice</h1>
+        </div>
+        
+        <nav class="sidebar-nav" id="sidebar-nav">
+            <!-- Topics will be dynamically inserted here -->
+        </nav>
+        
+        <div id="equation-filter" class="equation-filter hidden">
+            <div class="filter-header">Select Question Types</div>
+            <div id="equation-buttons" class="equation-buttons">
+                <!-- Equation buttons will be inserted here -->
+            </div>
+        </div>
+        
+        <div class="sidebar-footer">
+            <p>GCSE Level</p>
+        </div>
+    </aside>
+
+    <!-- Sidebar Overlay for Mobile -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Welcome View -->
+        <section id="welcome-view">
+            <div class="welcome-card">
+                <h2 class="welcome-title">Welcome to GCSE Physics Equation Practice</h2>
+                <p class="welcome-text">Master physics calculations with randomised practice questions. Choose a topic from the sidebar to begin.</p>
+                <div class="welcome-features">
+                    <div class="feature">
+                        <span class="feature-icon">🎯</span>
+                        <h3>Targeted Practice</h3>
+                        <p>Focus on specific equation types</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔄</span>
+                        <h3>Random Questions</h3>
+                        <p>New values every time</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">💡</span>
+                        <h3>Worked Solutions</h3>
+                        <p>Step-by-step explanations</p>
+                    </div>
+                    <div class="feature">
+                        <span class="feature-icon">🔗</span>
+                        <h3>Share Questions</h3>
+                        <p>Send specific questions to others</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Practice View -->
+        <section id="practice-view" class="hidden">
+            <!-- Practice Header -->
+            <div class="practice-header">
+                <h2 id="topic-title" class="topic-title"></h2>
+            </div>
+
+            <!-- Equation Reference -->
+            <div id="equation-reference" class="equation-reference">
+                <button id="toggle-equations-btn" class="equation-toggle-btn">
+                    <span class="toggle-text">Hide</span>
+                </button>
+                <div id="equation-badges" class="equation-badges">
+                    <!-- Equations will be inserted here -->
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="question-card">
+                <p class="question-label">Question</p>
+                <p id="question-text" class="question-text"></p>
+            </div>
+
+            <!-- Answer Section -->
+            <div class="answer-section">
+                <p class="answer-label">Your Answer:</p>
+                <div class="answer-input-group">
+                    <input type="text" 
+                           id="answer-input" 
+                           class="answer-input" 
+                           placeholder="Enter value"
+                           autocomplete="off"
+                           inputmode="decimal">
+                    <span id="unit-display" class="unit-display"></span>
+                </div>
+                <div class="button-group">
+                    <button id="check-btn" class="btn btn-primary">Check Answer</button>
+                    <button id="show-solution-btn" class="btn btn-secondary">Show Solution</button>
+                    <button id="next-btn" class="btn btn-success">Next Question →</button>
+                </div>
+            </div>
+
+            <!-- Feedback Area -->
+            <div id="feedback-area" class="feedback-area hidden"></div>
+
+            <!-- Solution Area -->
+            <div id="solution-area" class="solution-area hidden">
+                <p class="solution-title">Worked Solution</p>
+                <div id="solution-steps" class="solution-steps">
+                    <!-- Solution steps will be rendered here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Scripts -->
+    <script src="solver.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

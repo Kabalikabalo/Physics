@@ -1,0 +1,1039 @@
+{
+  "topics": {
+    "motion_forces": {
+      "name": "Motion & Forces",
+      "icon": "🏃",
+      "equations": ["v = s / t", "s = vt", "a = (v - u) / t", "v² - u² = 2as", "F = ma", "W = mg", "M = Fd", "W = Fs", "F = kx", "p = mv", "F = Δp / t"],
+      "questions": [
+        {
+          "id": "speed_calculate",
+          "type": "speed_calculate",
+          "equation_index": 0,
+          "prompt": "A car travels {s} metres in {t} seconds. Calculate its speed.",
+          "vars": {
+            "s": { "min": 50, "max": 500, "step": 10, "dp": 0 },
+            "t": { "min": 5, "max": 60, "step": 5, "dp": 0 }
+          },
+          "solve_for": "v",
+          "rounding": { "dp": 1 },
+          "unit": "m/s"
+        },
+        {
+          "id": "speed_find_distance",
+          "type": "speed_find_distance",
+          "equation_index": 0,
+          "prompt": "A cyclist travels at {v} m/s for {t} seconds. Calculate the distance travelled.",
+          "vars": {
+            "v": { "min": 2, "max": 15, "step": 0.5, "dp": 1 },
+            "t": { "min": 10, "max": 120, "step": 5, "dp": 0 }
+          },
+          "solve_for": "s",
+          "rounding": { "dp": 1 },
+          "unit": "m"
+        },
+        {
+          "id": "speed_find_time",
+          "type": "speed_find_time",
+          "equation_index": 0,
+          "prompt": "A runner travels {s} metres at a speed of {v} m/s. Calculate the time taken.",
+          "vars": {
+            "s": { "min": 100, "max": 1000, "step": 50, "dp": 0 },
+            "v": { "min": 2, "max": 10, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "t",
+          "rounding": { "dp": 1 },
+          "unit": "s"
+        },
+        {
+          "id": "acceleration_calculate",
+          "type": "acceleration_calculate",
+          "equation_index": 2,
+          "prompt": "A car accelerates from {u} m/s to {v} m/s in {t} seconds. Calculate the acceleration.",
+          "vars": {
+            "u": { "min": 0, "max": 10, "step": 1, "dp": 0 },
+            "v": { "min": 15, "max": 40, "step": 1, "dp": 0 },
+            "t": { "min": 2, "max": 20, "step": 1, "dp": 0 }
+          },
+          "solve_for": "a",
+          "rounding": { "dp": 2 },
+          "unit": "m/s²"
+        },
+        {
+          "id": "acceleration_find_final_velocity",
+          "type": "acceleration_find_final_velocity",
+          "equation_index": 2,
+          "prompt": "An object starts at {u} m/s and accelerates at {a} m/s² for {t} seconds. Calculate the final velocity.",
+          "vars": {
+            "u": { "min": 0, "max": 15, "step": 1, "dp": 0 },
+            "a": { "min": 1, "max": 5, "step": 0.5, "dp": 1 },
+            "t": { "min": 2, "max": 10, "step": 1, "dp": 0 }
+          },
+          "solve_for": "v",
+          "rounding": { "dp": 1 },
+          "unit": "m/s"
+        },
+        {
+          "id": "acceleration_find_initial_velocity",
+          "type": "acceleration_find_initial_velocity",
+          "equation_index": 2,
+          "prompt": "An object accelerates at {a} m/s² for {t} seconds to reach {v} m/s. Calculate the initial velocity.",
+          "vars": {
+            "a": { "min": 1, "max": 5, "step": 0.5, "dp": 1 },
+            "t": { "min": 2, "max": 10, "step": 1, "dp": 0 },
+            "v": { "min": 10, "max": 30, "step": 1, "dp": 0 }
+          },
+          "solve_for": "u",
+          "rounding": { "dp": 1 },
+          "unit": "m/s"
+        },
+        {
+          "id": "acceleration_find_time",
+          "type": "acceleration_find_time",
+          "equation_index": 2,
+          "prompt": "An object accelerates from {u} m/s to {v} m/s at {a} m/s². Calculate the time taken.",
+          "vars": {
+            "u": { "min": 0, "max": 10, "step": 1, "dp": 0 },
+            "v": { "min": 15, "max": 30, "step": 1, "dp": 0 },
+            "a": { "min": 1, "max": 5, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "t",
+          "rounding": { "dp": 1 },
+          "unit": "s"
+        },
+        {
+          "id": "force_calculate",
+          "type": "force_calculate",
+          "equation_index": 4,
+          "prompt": "An object of mass {m} kg accelerates at {a} m/s². Calculate the resultant force.",
+          "vars": {
+            "m": { "min": 1, "max": 100, "step": 1, "dp": 0 },
+            "a": { "min": 0.5, "max": 10, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "F",
+          "rounding": { "dp": 1 },
+          "unit": "N"
+        },
+        {
+          "id": "force_find_mass",
+          "type": "force_find_mass",
+          "equation_index": 4,
+          "prompt": "A force of {F} N causes an object to accelerate at {a} m/s². Calculate the mass of the object.",
+          "vars": {
+            "F": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "a": { "min": 1, "max": 10, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "m",
+          "rounding": { "dp": 1 },
+          "unit": "kg"
+        },
+        {
+          "id": "force_find_acceleration",
+          "type": "force_find_acceleration",
+          "equation_index": 4,
+          "prompt": "A force of {F} N acts on an object of mass {m} kg. Calculate the acceleration.",
+          "vars": {
+            "F": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "m": { "min": 1, "max": 50, "step": 1, "dp": 0 }
+          },
+          "solve_for": "a",
+          "rounding": { "dp": 2 },
+          "unit": "m/s²"
+        },
+        {
+          "id": "weight_calculate",
+          "type": "weight_calculate",
+          "equation_index": 5,
+          "prompt": "Calculate the weight of an object with a mass of {m} kg. (Use g = 10 N/kg)",
+          "vars": {
+            "m": { "min": 1, "max": 200, "step": 1, "dp": 0 }
+          },
+          "constants": { "g": 10 },
+          "solve_for": "W",
+          "rounding": { "dp": 0 },
+          "unit": "N"
+        },
+        {
+          "id": "moment_calculate",
+          "type": "moment_calculate",
+          "equation_index": 6,
+          "prompt": "A force of {F} N acts at a perpendicular distance of {d} m from a pivot. Calculate the moment.",
+          "vars": {
+            "F": { "min": 5, "max": 100, "step": 5, "dp": 0 },
+            "d": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "M",
+          "rounding": { "dp": 1 },
+          "unit": "Nm"
+        },
+        {
+          "id": "moment_find_force",
+          "type": "moment_find_force",
+          "equation_index": 6,
+          "prompt": "A moment of {M} Nm is produced at a distance of {d} m from the pivot. Calculate the force.",
+          "vars": {
+            "M": { "min": 10, "max": 200, "step": 10, "dp": 0 },
+            "d": { "min": 0.2, "max": 2, "step": 0.2, "dp": 1 }
+          },
+          "solve_for": "F",
+          "rounding": { "dp": 1 },
+          "unit": "N"
+        },
+        {
+          "id": "moment_find_distance",
+          "type": "moment_find_distance",
+          "equation_index": 6,
+          "prompt": "A force of {F} N produces a moment of {M} Nm. Calculate the distance from the pivot.",
+          "vars": {
+            "F": { "min": 10, "max": 100, "step": 5, "dp": 0 },
+            "M": { "min": 5, "max": 50, "step": 5, "dp": 0 }
+          },
+          "solve_for": "d",
+          "rounding": { "dp": 2 },
+          "unit": "m"
+        }
+      ]
+    },
+    "pressure": {
+      "name": "Pressure",
+      "icon": "💧",
+      "equations": ["p = F / A", "p = hρg"],
+      "questions": [
+        {
+          "id": "pressure_calculate",
+          "type": "pressure_calculate",
+          "equation_index": 0,
+          "prompt": "A force of {F} N acts on an area of {A} m². Calculate the pressure.",
+          "vars": {
+            "F": { "min": 100, "max": 1000, "step": 50, "dp": 0 },
+            "A": { "min": 0.01, "max": 0.5, "step": 0.01, "dp": 2 }
+          },
+          "solve_for": "p",
+          "rounding": { "dp": 1 },
+          "unit": "Pa"
+        },
+        {
+          "id": "pressure_find_force",
+          "type": "pressure_find_force",
+          "equation_index": 0,
+          "prompt": "A pressure of {p} Pa acts on an area of {A} m². Calculate the force.",
+          "vars": {
+            "p": { "min": 1000, "max": 10000, "step": 500, "dp": 0 },
+            "A": { "min": 0.01, "max": 0.2, "step": 0.01, "dp": 2 }
+          },
+          "solve_for": "F",
+          "rounding": { "dp": 1 },
+          "unit": "N"
+        },
+        {
+          "id": "pressure_find_area",
+          "type": "pressure_find_area",
+          "equation_index": 0,
+          "prompt": "A force of {F} N produces a pressure of {p} Pa. Calculate the area.",
+          "vars": {
+            "F": { "min": 200, "max": 1000, "step": 50, "dp": 0 },
+            "p": { "min": 2000, "max": 10000, "step": 500, "dp": 0 }
+          },
+          "solve_for": "A",
+          "rounding": { "dp": 4 },
+          "unit": "m²"
+        },
+        {
+          "id": "pressure_depth_calculate",
+          "type": "pressure_depth_calculate",
+          "equation_index": 1,
+          "prompt": "Calculate the pressure at a depth of {h} m in water. (Use ρ = 1000 kg/m³, g = 10 N/kg)",
+          "vars": {
+            "h": { "min": 1, "max": 50, "step": 1, "dp": 0 }
+          },
+          "constants": { "rho": 1000, "g": 10 },
+          "solve_for": "p",
+          "rounding": { "dp": 0 },
+          "unit": "Pa"
+        },
+        {
+          "id": "pressure_depth_find_depth",
+          "type": "pressure_depth_find_depth",
+          "equation_index": 1,
+          "prompt": "The pressure at the bottom of a liquid is {p} Pa. Calculate the depth. (Use ρ = 1000 kg/m³, g = 10 N/kg)",
+          "vars": {
+            "p": { "min": 10000, "max": 50000, "step": 5000, "dp": 0 }
+          },
+          "constants": { "rho": 1000, "g": 10 },
+          "solve_for": "h",
+          "rounding": { "dp": 1 },
+          "unit": "m"
+        }
+      ]
+    },
+    "energy_power_efficiency": {
+      "name": "Energy, Power & Efficiency",
+      "icon": "⚡",
+      "equations": ["Ek = ½mv²", "Ep = mgh", "W = Fs", "P = W/t", "P = E/t", "efficiency = useful energy output / energy input"],
+      "questions": [
+        {
+          "id": "kinetic_energy_calculate",
+          "type": "kinetic_energy_calculate",
+          "equation_index": 0,
+          "prompt": "An object of mass {m} kg is moving at {v} m/s. Calculate its kinetic energy.",
+          "vars": {
+            "m": { "min": 1, "max": 100, "step": 1, "dp": 0 },
+            "v": { "min": 1, "max": 20, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "Ek",
+          "rounding": { "dp": 1 },
+          "unit": "J"
+        },
+        {
+          "id": "kinetic_energy_find_mass",
+          "type": "kinetic_energy_find_mass",
+          "equation_index": 0,
+          "prompt": "An object has kinetic energy of {Ek} J and is moving at {v} m/s. Calculate its mass.",
+          "vars": {
+            "Ek": { "min": 10, "max": 1000, "step": 10, "dp": 0 },
+            "v": { "min": 2, "max": 15, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "m",
+          "rounding": { "dp": 1 },
+          "unit": "kg"
+        },
+        {
+          "id": "kinetic_energy_find_velocity",
+          "type": "kinetic_energy_find_velocity",
+          "equation_index": 0,
+          "prompt": "An object of mass {m} kg has kinetic energy of {Ek} J. Calculate its velocity.",
+          "vars": {
+            "m": { "min": 1, "max": 50, "step": 1, "dp": 0 },
+            "Ek": { "min": 25, "max": 500, "step": 25, "dp": 0 }
+          },
+          "solve_for": "v",
+          "rounding": { "dp": 2 },
+          "unit": "m/s"
+        },
+        {
+          "id": "gravitational_potential_energy_calculate",
+          "type": "gravitational_potential_energy_calculate",
+          "equation_index": 1,
+          "prompt": "An object of mass {m} kg is raised to a height of {h} m. Calculate its gravitational potential energy. (Use g = 10 N/kg)",
+          "vars": {
+            "m": { "min": 1, "max": 100, "step": 1, "dp": 0 },
+            "h": { "min": 1, "max": 50, "step": 1, "dp": 0 }
+          },
+          "constants": { "g": 10 },
+          "solve_for": "Ep",
+          "rounding": { "dp": 0 },
+          "unit": "J"
+        },
+        {
+          "id": "gravitational_potential_energy_find_mass",
+          "type": "gravitational_potential_energy_find_mass",
+          "equation_index": 1,
+          "prompt": "An object has gravitational potential energy of {Ep} J when raised to a height of {h} m. Calculate its mass. (Use g = 10 N/kg)",
+          "vars": {
+            "Ep": { "min": 100, "max": 5000, "step": 100, "dp": 0 },
+            "h": { "min": 2, "max": 20, "step": 1, "dp": 0 }
+          },
+          "constants": { "g": 10 },
+          "solve_for": "m",
+          "rounding": { "dp": 1 },
+          "unit": "kg"
+        },
+        {
+          "id": "gravitational_potential_energy_find_height",
+          "type": "gravitational_potential_energy_find_height",
+          "equation_index": 1,
+          "prompt": "An object of mass {m} kg has gravitational potential energy of {Ep} J. Calculate the height. (Use g = 10 N/kg)",
+          "vars": {
+            "m": { "min": 5, "max": 50, "step": 5, "dp": 0 },
+            "Ep": { "min": 500, "max": 2500, "step": 100, "dp": 0 }
+          },
+          "constants": { "g": 10 },
+          "solve_for": "h",
+          "rounding": { "dp": 1 },
+          "unit": "m"
+        },
+        {
+          "id": "work_done_calculate",
+          "type": "work_done_calculate",
+          "equation_index": 2,
+          "prompt": "A force of {F} N moves an object a distance of {s} m in the direction of the force. Calculate the work done.",
+          "vars": {
+            "F": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "s": { "min": 1, "max": 20, "step": 1, "dp": 0 }
+          },
+          "solve_for": "W",
+          "rounding": { "dp": 0 },
+          "unit": "J"
+        },
+        {
+          "id": "work_done_find_force",
+          "type": "work_done_find_force",
+          "equation_index": 2,
+          "prompt": "Work done of {W} J moves an object a distance of {s} m. Calculate the force applied.",
+          "vars": {
+            "W": { "min": 100, "max": 2000, "step": 100, "dp": 0 },
+            "s": { "min": 2, "max": 20, "step": 2, "dp": 0 }
+          },
+          "solve_for": "F",
+          "rounding": { "dp": 1 },
+          "unit": "N"
+        },
+        {
+          "id": "work_done_find_distance",
+          "type": "work_done_find_distance",
+          "equation_index": 2,
+          "prompt": "A force of {F} N does work of {W} J. Calculate the distance moved in the direction of the force.",
+          "vars": {
+            "F": { "min": 20, "max": 200, "step": 10, "dp": 0 },
+            "W": { "min": 200, "max": 2000, "step": 100, "dp": 0 }
+          },
+          "solve_for": "s",
+          "rounding": { "dp": 1 },
+          "unit": "m"
+        },
+        {
+          "id": "power_calculate",
+          "type": "power_calculate",
+          "equation_index": 3,
+          "prompt": "A machine does {W} J of work in {t} seconds. Calculate its power.",
+          "vars": {
+            "W": { "min": 100, "max": 2000, "step": 100, "dp": 0 },
+            "t": { "min": 5, "max": 60, "step": 5, "dp": 0 }
+          },
+          "solve_for": "P",
+          "rounding": { "dp": 1 },
+          "unit": "W"
+        },
+        {
+          "id": "power_find_work",
+          "type": "power_find_work",
+          "equation_index": 3,
+          "prompt": "A machine with power {P} W operates for {t} seconds. Calculate the work done.",
+          "vars": {
+            "P": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "t": { "min": 10, "max": 120, "step": 10, "dp": 0 }
+          },
+          "solve_for": "W",
+          "rounding": { "dp": 0 },
+          "unit": "J"
+        },
+        {
+          "id": "power_find_time",
+          "type": "power_find_time",
+          "equation_index": 3,
+          "prompt": "A machine does {W} J of work with power {P} W. Calculate the time taken.",
+          "vars": {
+            "P": { "min": 20, "max": 200, "step": 10, "dp": 0 },
+            "W": { "min": 200, "max": 2000, "step": 100, "dp": 0 }
+          },
+          "solve_for": "t",
+          "rounding": { "dp": 1 },
+          "unit": "s"
+        },
+        {
+          "id": "efficiency_calculate",
+          "type": "efficiency_calculate",
+          "equation_index": 5,
+          "prompt": "A machine uses {input} J of energy and produces {output} J of useful energy. Calculate its efficiency as a percentage.",
+          "vars": {
+            "input": { "min": 1000, "max": 10000, "step": 500, "dp": 0 },
+            "output": { "min": 200, "max": 8000, "step": 200, "dp": 0 }
+          },
+          "solve_for": "efficiency",
+          "rounding": { "dp": 1 },
+          "unit": "%"
+        }
+      ]
+    },
+    "electricity": {
+      "name": "Electricity",
+      "icon": "⚡",
+      "equations": ["Q = It", "V = IR", "P = IV", "P = I²R", "E = Pt"],
+      "questions": [
+        {
+          "id": "charge_calculate",
+          "type": "charge_calculate",
+          "equation_index": 0,
+          "prompt": "A current of {I} A flows for {t} seconds. Calculate the charge.",
+          "vars": {
+            "I": { "min": 0.1, "max": 10, "step": 0.1, "dp": 1 },
+            "t": { "min": 10, "max": 600, "step": 10, "dp": 0 }
+          },
+          "solve_for": "Q",
+          "rounding": { "dp": 1 },
+          "unit": "C"
+        },
+        {
+          "id": "charge_find_current",
+          "type": "charge_find_current",
+          "equation_index": 0,
+          "prompt": "A charge of {Q} C flows in {t} seconds. Calculate the current.",
+          "vars": {
+            "Q": { "min": 10, "max": 1000, "step": 10, "dp": 0 },
+            "t": { "min": 5, "max": 300, "step": 5, "dp": 0 }
+          },
+          "solve_for": "I",
+          "rounding": { "dp": 2 },
+          "unit": "A"
+        },
+        {
+          "id": "charge_find_time",
+          "type": "charge_find_time",
+          "equation_index": 0,
+          "prompt": "A current of {I} A produces a charge of {Q} C. Calculate the time.",
+          "vars": {
+            "I": { "min": 0.5, "max": 5, "step": 0.1, "dp": 1 },
+            "Q": { "min": 50, "max": 500, "step": 10, "dp": 0 }
+          },
+          "solve_for": "t",
+          "rounding": { "dp": 1 },
+          "unit": "s"
+        },
+        {
+          "id": "voltage_calculate",
+          "type": "voltage_calculate",
+          "equation_index": 1,
+          "prompt": "A current of {I} A flows through a resistor of {R} Ω. Calculate the voltage.",
+          "vars": {
+            "I": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 },
+            "R": { "min": 1, "max": 100, "step": 1, "dp": 0 }
+          },
+          "solve_for": "V",
+          "rounding": { "dp": 1 },
+          "unit": "V"
+        },
+        {
+          "id": "voltage_find_current",
+          "type": "voltage_find_current",
+          "equation_index": 1,
+          "prompt": "A voltage of {V} V is applied across a resistor of {R} Ω. Calculate the current.",
+          "vars": {
+            "V": { "min": 1, "max": 50, "step": 1, "dp": 0 },
+            "R": { "min": 5, "max": 200, "step": 5, "dp": 0 }
+          },
+          "solve_for": "I",
+          "rounding": { "dp": 2 },
+          "unit": "A"
+        },
+        {
+          "id": "voltage_find_resistance",
+          "type": "voltage_find_resistance",
+          "equation_index": 1,
+          "prompt": "A current of {I} A flows when {V} V is applied. Calculate the resistance.",
+          "vars": {
+            "I": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 },
+            "V": { "min": 5, "max": 100, "step": 5, "dp": 0 }
+          },
+          "solve_for": "R",
+          "rounding": { "dp": 1 },
+          "unit": "Ω"
+        },
+        {
+          "id": "power_calculate_voltage_current",
+          "type": "power_calculate_voltage_current",
+          "equation_index": 2,
+          "prompt": "A circuit has a voltage of {V} V and current of {I} A. Calculate the power.",
+          "vars": {
+            "V": { "min": 5, "max": 50, "step": 1, "dp": 0 },
+            "I": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "P",
+          "rounding": { "dp": 1 },
+          "unit": "W"
+        },
+        {
+          "id": "power_find_voltage",
+          "type": "power_find_voltage",
+          "equation_index": 2,
+          "prompt": "A circuit uses {P} W of power with a current of {I} A. Calculate the voltage.",
+          "vars": {
+            "P": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "I": { "min": 0.5, "max": 10, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "V",
+          "rounding": { "dp": 1 },
+          "unit": "V"
+        },
+        {
+          "id": "power_find_current",
+          "type": "power_find_current",
+          "equation_index": 2,
+          "prompt": "A circuit uses {P} W of power with a voltage of {V} V. Calculate the current.",
+          "vars": {
+            "P": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "V": { "min": 5, "max": 50, "step": 1, "dp": 0 }
+          },
+          "solve_for": "I",
+          "rounding": { "dp": 2 },
+          "unit": "A"
+        },
+        {
+          "id": "power_calculate_current_resistance",
+          "type": "power_calculate_current_resistance",
+          "equation_index": 3,
+          "prompt": "A current of {I} A flows through a resistor of {R} Ω. Calculate the power dissipated.",
+          "vars": {
+            "I": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 },
+            "R": { "min": 1, "max": 50, "step": 1, "dp": 0 }
+          },
+          "solve_for": "P",
+          "rounding": { "dp": 1 },
+          "unit": "W"
+        },
+        {
+          "id": "energy_calculate",
+          "type": "energy_calculate",
+          "equation_index": 4,
+          "prompt": "A device uses {P} W of power for {t} seconds. Calculate the energy used.",
+          "vars": {
+            "P": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "t": { "min": 10, "max": 3600, "step": 10, "dp": 0 }
+          },
+          "solve_for": "E",
+          "rounding": { "dp": 0 },
+          "unit": "J"
+        },
+        {
+          "id": "energy_find_power",
+          "type": "energy_find_power",
+          "equation_index": 4,
+          "prompt": "A device uses {E} J of energy in {t} seconds. Calculate the power.",
+          "vars": {
+            "E": { "min": 100, "max": 10000, "step": 100, "dp": 0 },
+            "t": { "min": 10, "max": 600, "step": 10, "dp": 0 }
+          },
+          "solve_for": "P",
+          "rounding": { "dp": 1 },
+          "unit": "W"
+        },
+        {
+          "id": "energy_find_time",
+          "type": "energy_find_time",
+          "equation_index": 4,
+          "prompt": "A device uses {P} W of power to produce {E} J of energy. Calculate the time.",
+          "vars": {
+            "P": { "min": 20, "max": 200, "step": 10, "dp": 0 },
+            "E": { "min": 500, "max": 5000, "step": 100, "dp": 0 }
+          },
+          "solve_for": "t",
+          "rounding": { "dp": 1 },
+          "unit": "s"
+        }
+      ]
+    },
+    "magnetism_transformers": {
+      "name": "Magnetism & Transformers",
+      "icon": "🧲",
+      "equations": ["F = BIl", "Φ = BA", "V_s/V_p = N_s/N_p", "V_s/V_p = I_p/I_s"],
+      "questions": [
+        {
+          "id": "magnetic_force_calculate",
+          "type": "magnetic_force_calculate",
+          "equation_index": 0,
+          "prompt": "A wire of length {l} m carrying current {I} A is placed in a magnetic field of {B} T at 90°. Calculate the force.",
+          "vars": {
+            "l": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 },
+            "I": { "min": 1, "max": 20, "step": 1, "dp": 0 },
+            "B": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "F",
+          "rounding": { "dp": 2 },
+          "unit": "N"
+        },
+        {
+          "id": "magnetic_force_find_current",
+          "type": "magnetic_force_find_current",
+          "equation_index": 0,
+          "prompt": "A force of {F} N acts on a wire of length {l} m in a magnetic field of {B} T. Calculate the current.",
+          "vars": {
+            "F": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 },
+            "l": { "min": 0.2, "max": 2, "step": 0.1, "dp": 1 },
+            "B": { "min": 0.1, "max": 1, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "I",
+          "rounding": { "dp": 1 },
+          "unit": "A"
+        },
+        {
+          "id": "magnetic_flux_calculate",
+          "type": "magnetic_flux_calculate",
+          "equation_index": 1,
+          "prompt": "Calculate the magnetic flux through an area of {A} m² in a field of {B} T.",
+          "vars": {
+            "A": { "min": 0.01, "max": 1, "step": 0.01, "dp": 2 },
+            "B": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "Phi",
+          "rounding": { "dp": 3 },
+          "unit": "Wb"
+        },
+        {
+          "id": "magnetic_flux_find_area",
+          "type": "magnetic_flux_find_area",
+          "equation_index": 1,
+          "prompt": "A magnetic flux of {Phi} Wb passes through an area in a field of {B} T. Calculate the area.",
+          "vars": {
+            "Phi": { "min": 0.001, "max": 0.5, "step": 0.001, "dp": 3 },
+            "B": { "min": 0.1, "max": 1, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "A",
+          "rounding": { "dp": 4 },
+          "unit": "m²"
+        },
+        {
+          "id": "transformer_voltage_ratio",
+          "type": "transformer_voltage_ratio",
+          "equation_index": 2,
+          "prompt": "A transformer has {N_p} primary turns and {N_s} secondary turns. If the primary voltage is {V_p} V, calculate the secondary voltage.",
+          "vars": {
+            "N_p": { "min": 100, "max": 1000, "step": 50, "dp": 0 },
+            "N_s": { "min": 50, "max": 500, "step": 25, "dp": 0 },
+            "V_p": { "min": 100, "max": 500, "step": 50, "dp": 0 }
+          },
+          "solve_for": "V_s",
+          "rounding": { "dp": 1 },
+          "unit": "V"
+        },
+        {
+          "id": "transformer_current_ratio",
+          "type": "transformer_current_ratio",
+          "equation_index": 3,
+          "prompt": "A transformer has {N_p} primary turns and {N_s} secondary turns. If the primary current is {I_p} A, calculate the secondary current.",
+          "vars": {
+            "N_p": { "min": 200, "max": 1000, "step": 50, "dp": 0 },
+            "N_s": { "min": 100, "max": 500, "step": 25, "dp": 0 },
+            "I_p": { "min": 0.5, "max": 5, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "I_s",
+          "rounding": { "dp": 2 },
+          "unit": "A"
+        },
+        {
+          "id": "transformer_find_turns_primary",
+          "type": "transformer_find_turns_primary",
+          "equation_index": 2,
+          "prompt": "A transformer has {N_s} secondary turns and produces {V_s} V from {V_p} V primary. Calculate the primary turns.",
+          "vars": {
+            "N_s": { "min": 100, "max": 500, "step": 25, "dp": 0 },
+            "V_s": { "min": 50, "max": 200, "step": 10, "dp": 0 },
+            "V_p": { "min": 200, "max": 500, "step": 50, "dp": 0 }
+          },
+          "solve_for": "N_p",
+          "rounding": { "dp": 0 },
+          "unit": "turns"
+        },
+        {
+          "id": "transformer_find_turns_secondary",
+          "type": "transformer_find_turns_secondary",
+          "equation_index": 2,
+          "prompt": "A transformer has {N_p} primary turns and produces {V_s} V from {V_p} V primary. Calculate the secondary turns.",
+          "vars": {
+            "N_p": { "min": 200, "max": 1000, "step": 50, "dp": 0 },
+            "V_s": { "min": 50, "max": 200, "step": 10, "dp": 0 },
+            "V_p": { "min": 200, "max": 500, "step": 50, "dp": 0 }
+          },
+          "solve_for": "N_s",
+          "rounding": { "dp": 0 },
+          "unit": "turns"
+        }
+      ]
+    },
+    "waves": {
+      "name": "Waves",
+      "icon": "🌊",
+      "equations": ["v = fλ"],
+      "questions": [
+        {
+          "id": "wave_speed_calculate",
+          "type": "wave_speed_calculate",
+          "equation_index": 0,
+          "prompt": "A wave has frequency {f} Hz and wavelength {lambda} m. Calculate the wave speed.",
+          "vars": {
+            "f": { "min": 10, "max": 1000, "step": 10, "dp": 0 },
+            "lambda": { "min": 0.001, "max": 1, "step": 0.001, "dp": 3 }
+          },
+          "solve_for": "v",
+          "rounding": { "dp": 2 },
+          "unit": "m/s"
+        },
+        {
+          "id": "wave_speed_find_frequency",
+          "type": "wave_speed_find_frequency",
+          "equation_index": 0,
+          "prompt": "A wave travels at {v} m/s with wavelength {lambda} m. Calculate the frequency.",
+          "vars": {
+            "v": { "min": 1, "max": 100, "step": 1, "dp": 0 },
+            "lambda": { "min": 0.01, "max": 2, "step": 0.01, "dp": 2 }
+          },
+          "solve_for": "f",
+          "rounding": { "dp": 1 },
+          "unit": "Hz"
+        },
+        {
+          "id": "wave_speed_find_wavelength",
+          "type": "wave_speed_find_wavelength",
+          "equation_index": 0,
+          "prompt": "A wave has frequency {f} Hz and travels at {v} m/s. Calculate the wavelength.",
+          "vars": {
+            "f": { "min": 20, "max": 500, "step": 10, "dp": 0 },
+            "v": { "min": 10, "max": 50, "step": 5, "dp": 0 }
+          },
+          "solve_for": "lambda",
+          "rounding": { "dp": 4 },
+          "unit": "m"
+        }
+      ]
+    },
+    "matter_heating_gases": {
+      "name": "Matter, Heating & Gases",
+      "icon": "🔥",
+      "equations": ["ρ = m / V", "ΔE = mcΔθ"],
+      "questions": [
+        {
+          "id": "density_calculate",
+          "type": "density_calculate",
+          "equation_index": 0,
+          "prompt": "An object has mass {m} kg and volume {V} m³. Calculate the density.",
+          "vars": {
+            "m": { "min": 1, "max": 100, "step": 1, "dp": 0 },
+            "V": { "min": 0.001, "max": 0.1, "step": 0.001, "dp": 3 }
+          },
+          "solve_for": "rho",
+          "rounding": { "dp": 1 },
+          "unit": "kg/m³"
+        },
+        {
+          "id": "density_find_mass",
+          "type": "density_find_mass",
+          "equation_index": 0,
+          "prompt": "A material has density {rho} kg/m³ and volume {V} m³. Calculate the mass.",
+          "vars": {
+            "rho": { "min": 500, "max": 8000, "step": 100, "dp": 0 },
+            "V": { "min": 0.01, "max": 0.5, "step": 0.01, "dp": 2 }
+          },
+          "solve_for": "m",
+          "rounding": { "dp": 1 },
+          "unit": "kg"
+        },
+        {
+          "id": "density_find_volume",
+          "type": "density_find_volume",
+          "equation_index": 0,
+          "prompt": "An object has mass {m} kg and density {rho} kg/m³. Calculate the volume.",
+          "vars": {
+            "m": { "min": 5, "max": 100, "step": 5, "dp": 0 },
+            "rho": { "min": 1000, "max": 10000, "step": 500, "dp": 0 }
+          },
+          "solve_for": "V",
+          "rounding": { "dp": 4 },
+          "unit": "m³"
+        },
+        {
+          "id": "specific_heat_capacity_calculate",
+          "type": "specific_heat_capacity_calculate",
+          "equation_index": 1,
+          "prompt": "A {m} kg object changes temperature by {delta_theta} °C and absorbs {E} J of energy. Calculate the specific heat capacity.",
+          "vars": {
+            "m": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 },
+            "delta_theta": { "min": 10, "max": 100, "step": 5, "dp": 0 },
+            "E": { "min": 100, "max": 5000, "step": 100, "dp": 0 }
+          },
+          "solve_for": "c",
+          "rounding": { "dp": 1 },
+          "unit": "J/kg°C"
+        },
+        {
+          "id": "specific_heat_capacity_find_energy",
+          "type": "specific_heat_capacity_find_energy",
+          "equation_index": 1,
+          "prompt": "A {m} kg object with specific heat capacity {c} J/kg°C changes temperature by {delta_theta} °C. Calculate the energy change.",
+          "vars": {
+            "m": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 },
+            "c": { "min": 400, "max": 5000, "step": 100, "dp": 0 },
+            "delta_theta": { "min": 10, "max": 100, "step": 5, "dp": 0 }
+          },
+          "solve_for": "E",
+          "rounding": { "dp": 0 },
+          "unit": "J"
+        },
+        {
+          "id": "specific_heat_capacity_find_mass",
+          "type": "specific_heat_capacity_find_mass",
+          "equation_index": 1,
+          "prompt": "An object absorbs {E} J of energy and changes temperature by {delta_theta} °C. The specific heat capacity is {c} J/kg°C. Calculate the mass.",
+          "vars": {
+            "E": { "min": 500, "max": 5000, "step": 100, "dp": 0 },
+            "delta_theta": { "min": 10, "max": 50, "step": 5, "dp": 0 },
+            "c": { "min": 400, "max": 2000, "step": 100, "dp": 0 }
+          },
+          "solve_for": "m",
+          "rounding": { "dp": 2 },
+          "unit": "kg"
+        },
+        {
+          "id": "specific_heat_capacity_find_temperature_change",
+          "type": "specific_heat_capacity_find_temperature_change",
+          "equation_index": 1,
+          "prompt": "A {m} kg object with specific heat capacity {c} J/kg°C absorbs {E} J of energy. Calculate the temperature change.",
+          "vars": {
+            "m": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 },
+            "c": { "min": 400, "max": 2000, "step": 100, "dp": 0 },
+            "E": { "min": 100, "max": 2000, "step": 100, "dp": 0 }
+          },
+          "solve_for": "delta_theta",
+          "rounding": { "dp": 1 },
+          "unit": "°C"
+        }
+      ]
+    },
+    "electricity": {
+      "name": "Electricity",
+      "icon": "💡",
+      "equations": ["V = I × R", "P = I × V", "Q = I × t", "E = P × t"],
+      "questions": [
+        {
+          "id": "elec_1",
+          "type": "ohms_law_voltage",
+          "equation_index": 0,
+          "prompt": "A current of {I} A flows through a resistor of {R} Ω. Calculate the potential difference.",
+          "vars": {
+            "I": { "min": 0.1, "max": 5, "step": 0.1, "dp": 1 },
+            "R": { "min": 5, "max": 100, "step": 5, "dp": 0 }
+          },
+          "solve_for": "V",
+          "rounding": { "dp": 1 },
+          "unit": "V"
+        },
+        {
+          "id": "elec_2",
+          "type": "ohms_law_current",
+          "equation_index": 0,
+          "prompt": "A potential difference of {V} V is applied across a {R} Ω resistor. Calculate the current.",
+          "vars": {
+            "V": { "min": 5, "max": 50, "step": 1, "dp": 0 },
+            "R": { "min": 5, "max": 100, "step": 5, "dp": 0 }
+          },
+          "solve_for": "I",
+          "rounding": { "dp": 2 },
+          "unit": "A"
+        },
+        {
+          "id": "elec_3",
+          "type": "ohms_law_resistance",
+          "equation_index": 0,
+          "prompt": "A current of {I} A flows when a potential difference of {V} V is applied. Calculate the resistance.",
+          "vars": {
+            "I": { "min": 0.5, "max": 5, "step": 0.5, "dp": 1 },
+            "V": { "min": 10, "max": 100, "step": 5, "dp": 0 }
+          },
+          "solve_for": "R",
+          "rounding": { "dp": 1 },
+          "unit": "Ω"
+        },
+        {
+          "id": "elec_4",
+          "type": "electrical_power",
+          "equation_index": 1,
+          "prompt": "Calculate the power of a device operating at {V} V with a current of {I} A.",
+          "vars": {
+            "V": { "min": 5, "max": 240, "step": 5, "dp": 0 },
+            "I": { "min": 0.5, "max": 10, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "P",
+          "rounding": { "dp": 1 },
+          "unit": "W"
+        },
+        {
+          "id": "elec_5",
+          "type": "charge_calculate",
+          "equation_index": 2,
+          "prompt": "A current of {I} A flows for {t} seconds. Calculate the charge transferred.",
+          "vars": {
+            "I": { "min": 0.5, "max": 5, "step": 0.5, "dp": 1 },
+            "t": { "min": 10, "max": 120, "step": 10, "dp": 0 }
+          },
+          "solve_for": "Q",
+          "rounding": { "dp": 1 },
+          "unit": "C"
+        }
+      ]
+    },
+    "waves": {
+      "name": "Waves",
+      "icon": "🌊",
+      "equations": ["v = f × λ", "T = 1 / f"],
+      "questions": [
+        {
+          "id": "wave_1",
+          "type": "wave_speed",
+          "equation_index": 0,
+          "prompt": "A wave has a frequency of {f} Hz and a wavelength of {lambda} m. Calculate the wave speed.",
+          "vars": {
+            "f": { "min": 10, "max": 500, "step": 10, "dp": 0 },
+            "lambda": { "min": 0.5, "max": 10, "step": 0.5, "dp": 1 }
+          },
+          "solve_for": "v",
+          "rounding": { "dp": 1 },
+          "unit": "m/s"
+        },
+        {
+          "id": "wave_2",
+          "type": "wave_frequency",
+          "equation_index": 0,
+          "prompt": "A wave travels at {v} m/s and has a wavelength of {lambda} m. Calculate the frequency.",
+          "vars": {
+            "v": { "min": 100, "max": 1000, "step": 50, "dp": 0 },
+            "lambda": { "min": 1, "max": 20, "step": 1, "dp": 0 }
+          },
+          "solve_for": "f",
+          "rounding": { "dp": 1 },
+          "unit": "Hz"
+        },
+        {
+          "id": "wave_3",
+          "type": "wave_period",
+          "equation_index": 1,
+          "prompt": "A wave has a frequency of {f} Hz. Calculate the time period.",
+          "vars": {
+            "f": { "min": 2, "max": 100, "step": 2, "dp": 0 }
+          },
+          "solve_for": "T",
+          "rounding": { "dp": 3 },
+          "unit": "s"
+        }
+      ]
+    },
+    "moments": {
+      "name": "Moments",
+      "icon": "↩️",
+      "equations": ["M = F × d"],
+      "questions": [
+        {
+          "id": "mom_1",
+          "type": "moment_calculate",
+          "equation_index": 0,
+          "prompt": "A force of {F} N acts at a perpendicular distance of {d} m from a pivot. Calculate the moment.",
+          "vars": {
+            "F": { "min": 5, "max": 100, "step": 5, "dp": 0 },
+            "d": { "min": 0.1, "max": 2, "step": 0.1, "dp": 1 }
+          },
+          "solve_for": "M",
+          "rounding": { "dp": 1 },
+          "unit": "Nm"
+        },
+        {
+          "id": "mom_2",
+          "type": "moment_find_force",
+          "equation_index": 0,
+          "prompt": "A moment of {M} Nm is produced at a distance of {d} m from the pivot. Calculate the force.",
+          "vars": {
+            "M": { "min": 10, "max": 200, "step": 10, "dp": 0 },
+            "d": { "min": 0.2, "max": 2, "step": 0.2, "dp": 1 }
+          },
+          "solve_for": "F",
+          "rounding": { "dp": 1 },
+          "unit": "N"
+        }
+      ]
+    }
+  }
+}
